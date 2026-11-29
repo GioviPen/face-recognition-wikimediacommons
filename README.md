@@ -1,2 +1,160 @@
-# face-recognition-wikimediacommons
-Python-based facial recognition tool for Wikimedia Commons. Recursively scans category images, compares detected faces against reference photos using InsightFace, and identifies potential matches through configurable similarity thresholds. Supports GPU acceleration, parallel downloads, caching, checkpoints, and Cat-a-lot compatible result galleries
+# Commons Face Tagger
+
+Script da riga di comando per trovare, in una categoria di [Wikimedia Commons](https://commons.wikimedia.org) (sottocategorie incluse), le foto in cui compare **il proprio volto**, a partire da una o più foto di riferimento. Il risultato è una pagina in wikitesto (galleria + elenco link) da usare con [Cat-a-lot](https://commons.wikimedia.org/wiki/Help:Gadget-Cat-a-lot) per categorizzare le foto in blocco, per esempio nella propria categoria personale.
+
+Il riconoscimento usa [InsightFace](https://github.com/deepinsight/insightface) (modello `buffalo_l`) via ONNX Runtime, con accelerazione GPU NVIDIA (CUDA) se disponibile.
+
+## Come funziona
+
+1. Indicizza la categoria indicata e le sue sottocategorie tramite l'API di Commons (solo file immagine).
+2. Calcola l'embedding del volto di ogni foto di riferimento (se c'è più di un volto, usa il più grande).
+3. Scarica in parallelo le miniature dei file (1280 px) e le analizza **in memoria**, senza salvarle su disco.
+4. Per ogni file tiene la somiglianza migliore (coseno) fra tutti i volti trovati e tutti i riferimenti.
+5. Scrive la sandbox in wikitesto con i file sopra soglia, ordinati dal più simile.
+
+Lo stato è salvato per categoria: l'analisi può essere interrotta (Ctrl+C) e ripresa, e la soglia si può cambiare senza rianalizzare nulla.
+
+## Requisiti
+
+- Python 3.10 o superiore (testato con 3.14 e InsightFace 2.1)
+- Per usare la GPU: scheda NVIDIA con driver aggiornati e `onnxruntime-gpu`
+- Connessione a Internet (API e miniature di Commons, e download del modello `buffalo_l` al primo avvio, circa 300 MB, salvato in `~/.insightface/models`)
+
+Testato su Windows 11 con RTX 3080 Ti Laptop. Su Linux dovrebbe funzionare allo stesso modo. Su macOS sostituisci `onnxruntime-gpu` con `onnxruntime` e adatta la lista dei provider in `init_face_app()` (per esempio `CoreMLExecutionProvider`).
+
+## Installazione
+
+Windows (PowerShell):
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
+Linux/macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Note:
+
+- **Non installare insieme `onnxruntime` e `onnxruntime-gpu`**: se per sbaglio ci sono entrambi, disinstalla `onnxruntime` e reinstalla `onnxruntime-gpu`. Senza GPU NVIDIA usa solo `onnxruntime` (in `requirements.txt` c'è la riga da cambiare).
+- Con versioni vecchie di InsightFace (0.7.x) servivano Python < 3.13, `numpy<2` e un compilatore C++ (Microsoft C++ Build Tools su Windows). Con la 2.x non serve più.
+
+## Configurazione
+
+Commons richiede uno User-Agent con un contatto. Imposta la variabile d'ambiente `COMMONS_CONTACT` con il tuo utente Commons o la tua email:
+
+```powershell
+$env:COMMONS_CONTACT = "User:TuoNome"      # PowerShell
+```
+
+```bash
+export COMMONS_CONTACT="User:TuoNome"      # Linux/macOS
+```
+
+In alternativa modifica la costante `CONTACT` in cima a `face.py`. Finché non è impostato, lo script si ferma.
+
+## Foto di riferimento
+
+Ogni immagine in `refs/` (jpg, png, webp, bmp) diventa un riferimento. Puoi anche far scaricare file da Commons:
+
+```powershell
+python face.py "Nome categoria" --ref-commons "File:Foto uno.jpg" "File:Foto due.jpg"
+```
+
+Consigli:
+
+- Usa foto frontali e nitide, **con una sola persona** (o ritagliate sul tuo volto). Se il riferimento contiene più volti viene scelto il più grande, che potrebbe non essere il tuo.
+- Dopo ogni avvio controlla i ritagli salvati in `ref_check/`: devono essere il tuo volto.
+- Pochi riferimenti buoni (3-5, con aspetto diverso) funzionano meglio di molti mediocri.
+
+## Uso
+
+```powershell
+python face.py "Wikimedia Hackathon 2026"
+python face.py "Category:Wikimedia Hackathon 2026" --depth -1
+python face.py "Nome categoria" --threshold 0.40
+```
+
+Il nome della categoria va messo prima delle opzioni.
+
+| Opzione | Descrizione |
+| --- | --- |
+| `category` | Nome della categoria, con o senza `Category:` |
+| `--depth N` | Profondità massima delle sottocategorie (default 4; `-1` = fino in fondo) |
+| `--threshold X` | Soglia di similarità (default 0.48) |
+| `--ref-commons FILE [FILE ...]` | File di Commons da scaricare in `refs/` e usare come riferimento |
+| `--refresh` | Rifà l'indicizzazione della categoria (ignora `files.json`) |
+| `--restart` | Ignora i risultati salvati e rianalizza tutto |
+
+### Quando serve `--restart`
+
+- **Categoria nuova**: mai, parte da zero e usa tutti i riferimenti presenti in `refs/`.
+- **Categoria già analizzata** dopo aver aggiunto o tolto riferimenti: sì, perché i risultati salvati sono calcolati con i riferimenti di allora.
+- **Solo cambio di soglia**: no, basta rilanciare con la nuova `--threshold`.
+
+### Profondità illimitata
+
+Con `--depth -1` l'albero può contenere migliaia di file. Durante l'indicizzazione la barra mostra il totale trovato finora: se è troppo, interrompi e riparti con una profondità limitata. Un'indicizzazione interrotta non viene salvata, l'analisi sì.
+
+## Output
+
+Per ogni categoria viene creata `work/<categoria>/`:
+
+| File | Contenuto |
+| --- | --- |
+| `files.json` | Elenco dei file indicizzati (cache) |
+| `state.json` | Similarità calcolata per ogni file; permette di riprendere e di cambiare soglia |
+| `cat_a_lot_sandbox.wiki` | Galleria e elenco link, ordinati per similarità |
+
+### Con Cat-a-lot
+
+1. Abilita il gadget Cat-a-lot nelle preferenze di Commons (Accessori).
+2. Crea una pagina sandbox (per esempio `User:TuoNome/sandbox`) e incolla il contenuto di `cat_a_lot_sandbox.wiki`. L'anteprima basta, non serve salvare.
+3. **Controlla a occhio la galleria** e deseleziona i falsi positivi.
+4. Usa Cat-a-lot per aggiungere la categoria ai file selezionati.
+
+## Soglia
+
+0.48 è un buon punto di partenza per `buffalo_l`, ma dipende dalle foto. Sotto la soglia compaiono più falsi positivi, sopra si perdono i volti di profilo, lontani o in gruppo. Dato che le similarità sono salvate, puoi provare più valori senza costi (`--threshold 0.38`) e decidere guardando la galleria.
+
+## Prestazioni
+
+Il collo di bottiglia è il download delle miniature, non la GPU. Alcune scelte che aiutano:
+
+- Miniature a 1280 px: è una misura standard di Commons. Le misure non standard vengono arrotondate o limitate (errori 429) e rallentano molto.
+- 3 download in parallelo (`DOWNLOAD_WORKERS`). Alzarlo aumenta il rischio di 429.
+- Caricati solo i modelli di detection e recognition.
+
+Ordine di grandezza: circa 2 secondi a file (circa 400 file in 12 minuti).
+
+## Problemi comuni
+
+- **Dopo il caricamento, un modello non usa `CUDAExecutionProvider`**: verifica driver NVIDIA e che sia installato solo `onnxruntime-gpu`. Lo script stampa i provider in uso all'avvio.
+- **Errori 429 / rallentamenti**: riduci `DOWNLOAD_WORKERS` o riprova più tardi. Lo script rispetta `Retry-After`.
+- **Download falliti**: non vengono segnati come analizzati e sono ritentati alla prossima esecuzione.
+- **`Nessun volto in ...: ignorato`**: la foto di riferimento non è adatta, usa una più frontale e nitida.
+- **`FutureWarning: estimate is deprecated`**: viene da InsightFace, è innocuo.
+
+## Privacy e uso responsabile
+
+Lo script è pensato per ritrovare **le proprie foto**. Gli embedding facciali sono dati biometrici: usa come riferimento solo il tuo volto, o quello di persone che hanno dato il consenso. Non usarlo per identificare altre persone nelle foto. Gli embedding non vengono salvati su disco (solo le similarità per file); le foto di riferimento restano in `refs/` e i ritagli in `ref_check/`, entrambe escluse da Git. Rispetta le politiche di Wikimedia sull'uso delle API e sulla privacy dei soggetti ritratti.
+
+## Struttura
+
+```
+face.py
+requirements.txt
+refs/            foto di riferimento (non versionata)
+ref_check/       ritagli dei volti di riferimento (non versionata)
+work/<categoria>/ indice, stato e sandbox per categoria (non versionata)
+```
+
+## Licenza e crediti
+
+Basato su uno script originale per macOS ricevuto da un altro utente di Commons, adattato a Windows/CUDA e riscritto. Il codice di InsightFace è sotto licenza MIT, ma i modelli pre-addestrati (compreso `buffalo_l`) sono distribuiti per uso di ricerca non commerciale: verifica le condizioni prima di usarli in altri contesti.
