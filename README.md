@@ -1,4 +1,4 @@
-# Commons Face Tagger
+# Commons Face Finder
 
 Script da riga di comando per trovare, in una categoria di [Wikimedia Commons](https://commons.wikimedia.org) (sottocategorie incluse), le foto in cui compare **il proprio volto**, a partire da una o più foto di riferimento. Il risultato è una pagina in wikitesto (galleria + elenco link) da usare con [Cat-a-lot](https://commons.wikimedia.org/wiki/Help:Gadget-Cat-a-lot) per categorizzare le foto in blocco, per esempio nella propria categoria personale.
 
@@ -42,7 +42,7 @@ pip install -r requirements.txt
 
 Note:
 
-- **Non installare insieme `onnxruntime` e `onnxruntime-gpu`**: se per sbaglio ci sono entrambi, disinstalla `onnxruntime` e reinstalla `onnxruntime-gpu`. Senza GPU NVIDIA usa solo `onnxruntime` (in `requirements.txt` c'è la riga da cambiare).
+- **NON installare insieme `onnxruntime` e `onnxruntime-gpu`**: se per sbaglio ci sono entrambi, disinstalla `onnxruntime` e reinstalla `onnxruntime-gpu`. Senza GPU NVIDIA usa solo `onnxruntime` (in `requirements.txt` c'è la riga da cambiare).
 - Con versioni vecchie di InsightFace (0.7.x) servivano Python < 3.13, `numpy<2` e un compilatore C++ (Microsoft C++ Build Tools su Windows). Con la 2.x non serve più.
 
 ## Configurazione
@@ -145,6 +145,8 @@ Ordine di grandezza: circa 2 secondi a file (circa 400 file in 12 minuti).
 
 Lo script è pensato per ritrovare **le proprie foto**. Gli embedding facciali sono dati biometrici: usa come riferimento solo il tuo volto, o quello di persone che hanno dato il consenso. Non usarlo per identificare altre persone nelle foto. Gli embedding non vengono salvati su disco (solo le similarità per file); le foto di riferimento restano in `refs/` e i ritagli in `ref_check/`, entrambe escluse da Git. Rispetta le politiche di Wikimedia sull'uso delle API e sulla privacy dei soggetti ritratti.
 
+Per ulteriori informazioni sulle limitazioni e sulle responsabilità relative all'utilizzo delle immagini di persone, consulta la pagina [Wikimedia Commons – Personality rights](https://commons.wikimedia.org/wiki/Commons:Personality_rights).
+
 ## Struttura
 
 ```
@@ -157,4 +159,5 @@ work/<categoria>/ indice, stato e sandbox per categoria (non versionata)
 
 ## Licenza e crediti
 
-Basato su uno script originale per macOS ricevuto da un altro utente di Commons, adattato a Windows/CUDA e riscritto. Il codice di InsightFace è sotto licenza MIT, ma i modelli pre-addestrati (compreso `buffalo_l`) sono distribuiti per uso di ricerca non commerciale: verifica le condizioni prima di usarli in altri contesti.
+Basato su uno script originale per macOS ricevuto da Ferdi2005, adattato a Windows/CUDA e riscritto (anche con l'aiuto di LLMs). 
+Il codice di InsightFace è sotto licenza MIT, ma i modelli pre-addestrati (compreso `buffalo_l`) sono distribuiti per uso di ricerca non commerciale: verifica le condizioni prima di usarli in altri contesti.
