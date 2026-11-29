@@ -1,8 +1,27 @@
+"""
+face.py – identifica potenziali corrispondenze facciali nelle immagini di una categoria Wikimedia Commons.
+
+Uso (con la venv attiva):
+    python face.py "Wikimedia Hackathon 2026"
+    python face.py "Category:Wikimedia Hackathon 2026" --depth 2 --threshold 0.45
+    python face.py "Nome categoria" --ref-commons "File:Mia foto.jpg"
+
+Foto di riferimento: metti una o piu' immagini nella cartella refs/ accanto allo
+script, e/o indica file di Commons con --ref-commons (vengono salvati in refs/).
+
+Per ogni categoria viene creata la cartella work/<categoria>/ con:
+    files.json                  elenco dei file indicizzati
+    state.json                  similarita' calcolata per ogni file (permette di riprendere)
+    cat_a_lot_sandbox.wiki      galleria + elenco link ordinati per similarita'
+Le immagini non vengono salvate su disco: sono analizzate in memoria.
+"""
+
 from __future__ import annotations
 
 import argparse
 import itertools
 import json
+import os
 import re
 import sys
 import time
@@ -24,7 +43,7 @@ except Exception:
     pass
 
 # ================= CONFIGURAZIONE =================
-CONTACT = "CONTACT"  # il tuo utente Commons o la tua email
+CONTACT = "CONTACT"  # il tuo utente Commons o la tua email, fattibile come variabile d'ambiente
 USER_AGENT = f"CommonsFaceTagger/3.0 (contact: {CONTACT}) python-requests"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 
