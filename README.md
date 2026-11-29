@@ -160,4 +160,5 @@ work/<categoria>/ indice, stato e sandbox per categoria (non versionata)
 ## Licenza e crediti
 
 Basato su uno script originale per macOS ricevuto da Ferdi2005, adattato a Windows/CUDA e riscritto (anche con l'aiuto di LLMs). 
+Questo progetto è distribuito con licenza GPL-3.0 (vedi `LICENSE`). 
 Il codice di InsightFace è sotto licenza MIT, ma i modelli pre-addestrati (compreso `buffalo_l`) sono distribuiti per uso di ricerca non commerciale: verifica le condizioni prima di usarli in altri contesti.
