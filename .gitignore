@@ -1,0 +1,22 @@
+# Ambiente Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.py[cod]
+
+# Dati personali e risultati: non vanno nel repository
+refs/
+ref_check/
+work/
+*.tmp
+
+# Editor / sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+*.onnx
+*.pth
+*.engine
