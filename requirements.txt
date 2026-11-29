@@ -1,0 +1,13 @@
+# Testato con: insightface 2.1, onnxruntime-gpu 1.32.0, numpy 2.5.5,
+# opencv-python 5.1.0.95, requests 2.34.2, tqdm 4.70.1 (Python 3.14)
+insightface>=2.1
+ 
+# GPU NVIDIA (CUDA). Senza GPU sostituisci con: onnxruntime
+# NON installare insieme onnxruntime e onnxruntime-gpu.
+onnxruntime-gpu>=1.32
+ 
+numpy
+opencv-python
+requests
+tqdm
+urllib3
