@@ -44,7 +44,12 @@ except Exception:
 
 # ================= CONFIGURAZIONE =================
 CONTACT = os.environ.get("COMMONS_CONTACT", "TUO_CONTATTO")  # utente Wikimedia o email (variabile d'ambiente COMMONS_CONTACT)
-USER_AGENT = f"CommonsFaceTagger/3.0 (contact: {CONTACT}) python-requests"
+USER_AGENT = (
+    f"CommonsFaceFinder/3.0 "
+    f"(https://github.com/GioviPen/face-recognition-wikimediacommons; "
+    f"contact: {CONTACT}) "
+    "python-requests"
+)
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 
 BASE_DIR = Path(__file__).resolve().parent
