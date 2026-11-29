@@ -43,7 +43,7 @@ except Exception:
     pass
 
 # ================= CONFIGURAZIONE =================
-CONTACT = "CONTACT"  # il tuo utente Commons o la tua email, fattibile come variabile d'ambiente
+CONTACT = os.environ.get("COMMONS_CONTACT", "TUO_CONTATTO")  # utente Wikimedia o email (variabile d'ambiente COMMONS_CONTACT)
 USER_AGENT = f"CommonsFaceTagger/3.0 (contact: {CONTACT}) python-requests"
 COMMONS_API = "https://commons.wikimedia.org/w/api.php"
 
@@ -354,7 +354,7 @@ def main() -> None:
     args = ap.parse_args()
 
     if "TUO_CONTATTO" in CONTACT:
-        raise SystemExit("Imposta CONTACT in cima allo script con il tuo utente Commons o la tua email.")
+        raise SystemExit("Imposta la variabile d'ambiente COMMONS_CONTACT (utente Wikimedia o email), oppure CONTACT in cima allo script.")
 
     category = normalize_category(args.category)
     work = WORK_DIR / slugify(category)
