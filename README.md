@@ -40,6 +40,14 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
+Per verificare che tutto sia a posto (librerie, GPU, modello):
+
+```powershell
+python check_env.py
+```
+
+Se la riga "GPU (CUDA)" non dice OK, vedi "Problemi comuni".
+
 Note:
 
 - **NON installare insieme `onnxruntime` e `onnxruntime-gpu`**: se per sbaglio ci sono entrambi, disinstalla `onnxruntime` e reinstalla `onnxruntime-gpu`. Senza GPU NVIDIA usa solo `onnxruntime` (in `requirements.txt` c'è la riga da cambiare).
@@ -140,6 +148,7 @@ Ordine di grandezza: circa 2 secondi a file (circa 400 file in 12 minuti).
 - **Download falliti**: non vengono segnati come analizzati e sono ritentati alla prossima esecuzione.
 - **`Nessun volto in ...: ignorato`**: la foto di riferimento non è adatta, usa una più frontale e nitida.
 - **`FutureWarning: estimate is deprecated`**: viene da InsightFace, è innocuo.
+- **`ModuleNotFoundError: No module named 'cv2'` (o altri moduli)**: la venv non è attiva. Attivala con `.\.venv\Scripts\Activate.ps1` (il prompt deve iniziare con `(.venv)`) e rilancia.
 
 ## Privacy e uso responsabile
 
