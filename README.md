@@ -1,7 +1,5 @@
 # Commons Face Finder
 
-[![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/GioviPen/face-recognition-wikimediacommons/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/GioviPen/face-recognition-wikimediacommons)
-
 Script da riga di comando per trovare, in una categoria di [Wikimedia Commons](https://commons.wikimedia.org) (sottocategorie incluse), le foto in cui compare **il proprio volto**, a partire da una o più foto di riferimento. Il risultato è una pagina in wikitesto (galleria + elenco link) da usare con [Cat-a-lot](https://commons.wikimedia.org/wiki/Help:Gadget-Cat-a-lot) per categorizzare le foto in blocco, per esempio nella propria categoria personale.
 
 Il riconoscimento usa [InsightFace](https://github.com/deepinsight/insightface) (modello `buffalo_l`) via ONNX Runtime, con accelerazione GPU NVIDIA (CUDA) se disponibile.
@@ -179,6 +177,18 @@ Oltre a ritrovare le proprie foto per categorizzarle, lo strumento si può usare
 - **Non pubblica risultati**: tutto resta sul computer di chi lo esegue, a meno che non decida di incollarlo in una pagina pubblica.
 - **Non può impedire un uso improprio**: chiunque potrebbe usare come riferimento la foto di un'altra persona. Per questo il README chiede di usarlo solo per sé o con consenso, e il codice è aperto e breve, così chiunque può verificare cosa fa.
 
+## Test
+
+I test non richiedono GPU, connessione a Internet né il modello `buffalo_l`: le chiamate a Commons e InsightFace sono sostituite da oggetti finti. Coprono la normalizzazione dei nomi, l'indicizzazione delle categorie (paginazione, profondità, cache), i download paralleli, la decodifica delle immagini, la scelta del volto di riferimento e la sandbox in wikitesto.
+
+```powershell
+pip install -r requirements-dev.txt
+pytest
+ruff check .
+```
+
+Gli stessi controlli girano su GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) a ogni push e pull request, su Ubuntu e Windows con Python 3.10, 3.12 e 3.14.
+
 ## Struttura
 
 ```
@@ -186,6 +196,16 @@ face-recognition-wikimediacommons/
 ├── face.py              # Script principale: indicizzazione, download, riconoscimento, sandbox
 ├── check_env.py         # Verifica dell'ambiente (librerie, GPU, modello, inferenza)
 ├── requirements.txt     # Dipendenze Python
+├── requirements-dev.txt # Dipendenze per test e CI (senza GPU né InsightFace)
+├── pytest.ini           # Configurazione di pytest
+├── ruff.toml            # Regole di lint (ruff)
+├── tests/               # Test automatici (pytest), con Commons e InsightFace simulati
+│   ├── conftest.py      # Stub di InsightFace e oggetti finti condivisi
+│   ├── test_utils.py    # Nomi, file JSON, sandbox, sessione HTTP
+│   ├── test_commons.py  # API, indicizzazione delle categorie, download
+│   └── test_faces.py    # Decodifica immagini, volti e riferimenti
+├── .github/workflows/
+│   └── ci.yml           # GitHub Actions: lint e test su Ubuntu e Windows
 ├── LICENSE              # Testo della licenza GPL-3.0
 ├── CITATION.cff         # Metadati di citazione (Citation File Format)
 ├── codemeta.json        # Metadati del software (CodeMeta)
@@ -207,8 +227,10 @@ face-recognition-wikimediacommons/
 
 <p align="left">
   <!-- Stato del progetto e licenza -->
+  <a href="https://github.com/GioviPen/face-recognition-wikimediacommons/actions/workflows/ci.yml"><img src="https://github.com/GioviPen/face-recognition-wikimediacommons/actions/workflows/ci.yml/badge.svg?branch=main&style=flat-square" alt="CI Status"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="Licenza GPL-3.0"></a>
   <a href="https://www.python.org/dev/peps/pep-0008/"><img src="https://img.shields.io/badge/code%20style-pep8-orange.svg?style=flat-square" alt="Code Style: PEP8"></a>
+  <a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/GioviPen/face-recognition-wikimediacommons"><img src="https://archive.softwareheritage.org/badge/origin/https://github.com/GioviPen/face-recognition-wikimediacommons/" alt="SWH Origin"></a>
 </p>
 
 <p align="left">
@@ -229,6 +251,13 @@ face-recognition-wikimediacommons/
   <!-- Wikimedia -->
   <a href="https://commons.wikimedia.org/w/api.php"><img src="https://img.shields.io/badge/Wikimedia_Commons-API-3366cc?logo=wikimedia-commons&logoColor=white" alt="Wikimedia Commons API"></a>
   <a href="https://commons.wikimedia.org/wiki/Help:Gadget-Cat-a-lot"><img src="https://img.shields.io/badge/Cat--a--lot-gadget-3366cc" alt="Cat-a-lot"></a>
+</p>
+
+<p align="left">
+  <!-- CI e test -->
+  <a href="https://github.com/GioviPen/face-recognition-wikimediacommons/actions"><img src="https://img.shields.io/badge/GitHub_Actions-CI-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions"></a>
+  <a href="https://docs.pytest.org/"><img src="https://img.shields.io/badge/pytest-tests-0A9EDC?logo=pytest&logoColor=white" alt="pytest"></a>
+  <a href="https://docs.astral.sh/ruff/"><img src="https://img.shields.io/badge/ruff-lint-d7ff64?logo=ruff&logoColor=black" alt="Ruff"></a>
 </p>
 
 ## Licenza e crediti
