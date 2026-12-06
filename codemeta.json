@@ -4,6 +4,7 @@
     "applicationCategory": "Face recognition for Wikimedia Commons categorisation",
     "author": [
         {
+            "id": "https://www.wikidata.org/wiki/Q124670086",
             "type": "Person",
             "familyName": "Pennisi",
             "givenName": "Giovanni"

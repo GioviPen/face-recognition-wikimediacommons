@@ -11,6 +11,7 @@ authors:
   - given-names: Giovanni
     family-names: Pennisi
     alias: GioviPen
+    website: 'https://www.wikidata.org/wiki/Q124670086'
 repository-code: 'https://github.com/GioviPen/face-recognition-wikimediacommons'
 url: 'https://github.com/GioviPen/face-recognition-wikimediacommons'
 abstract: >-
