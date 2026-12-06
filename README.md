@@ -1,5 +1,7 @@
 # Commons Face Finder
 
+[![SWH](https://archive.softwareheritage.org/badge/origin/https://github.com/GioviPen/face-recognition-wikimediacommons/)](https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/GioviPen/face-recognition-wikimediacommons)
+
 Script da riga di comando per trovare, in una categoria di [Wikimedia Commons](https://commons.wikimedia.org) (sottocategorie incluse), le foto in cui compare **il proprio volto**, a partire da una o più foto di riferimento. Il risultato è una pagina in wikitesto (galleria + elenco link) da usare con [Cat-a-lot](https://commons.wikimedia.org/wiki/Help:Gadget-Cat-a-lot) per categorizzare le foto in blocco, per esempio nella propria categoria personale.
 
 Il riconoscimento usa [InsightFace](https://github.com/deepinsight/insightface) (modello `buffalo_l`) via ONNX Runtime, con accelerazione GPU NVIDIA (CUDA) se disponibile.
@@ -207,7 +209,6 @@ face-recognition-wikimediacommons/
   <!-- Stato del progetto e licenza -->
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="Licenza GPL-3.0"></a>
   <a href="https://www.python.org/dev/peps/pep-0008/"><img src="https://img.shields.io/badge/code%20style-pep8-orange.svg?style=flat-square" alt="Code Style: PEP8"></a>
-  <a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/GioviPen/face-recognition-wikimediacommons"><img src="https://archive.softwareheritage.org/badge/origin/https://github.com/GioviPen/face-recognition-wikimediacommons/" alt="SWH Origin"></a>
 </p>
 
 <p align="left">
