@@ -180,11 +180,14 @@ Oltre a ritrovare le proprie foto per categorizzarle, lo strumento si può usare
 ## Struttura
 
 ```
-face.py
-requirements.txt
-refs/            foto di riferimento (non versionata)
-ref_check/       ritagli dei volti di riferimento (non versionata)
-work/<categoria>/ indice, stato e sandbox per categoria (non versionata)
+face.py            script principale
+check_env.py       verifica dell'ambiente (librerie, GPU, modello)
+requirements.txt   dipendenze
+LICENSE            GPL-3.0
+README.md
+refs/              foto di riferimento (non versionata)
+ref_check/         ritagli dei volti di riferimento (non versionata)
+work/<categoria>/  indice, stato e sandbox per categoria (non versionata)
 ```
 
 ## Strumenti correlati e tecnologie
