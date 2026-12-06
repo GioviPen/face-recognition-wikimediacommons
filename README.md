@@ -143,7 +143,7 @@ Ordine di grandezza: circa 2 secondi a file (circa 400 file in 12 minuti).
 
 ## Problemi comuni
 
-- **Dopo il caricamento, un modello non usa `CUDAExecutionProvider`**: verifica driver NVIDIA e che sia installato solo `onnxruntime-gpu`. Lo script stampa i provider in uso all'avvio.
+- **Dopo il caricamento, un modello non usa `CUDAExecutionProvider`**: esegui prima `python check_env.py` per vedere quali provider sono disponibili e quali vengono usati. Poi verifica driver NVIDIA e che sia installato solo `onnxruntime-gpu`. Lo script principale stampa i provider in uso all'avvio.
 - **Errori 429 / rallentamenti**: riduci `DOWNLOAD_WORKERS` o riprova più tardi. Lo script rispetta `Retry-After`.
 - **Download falliti**: non vengono segnati come analizzati e sono ritentati alla prossima esecuzione.
 - **`Nessun volto in ...: ignorato`**: la foto di riferimento non è adatta, usa una più frontale e nitida.
@@ -192,10 +192,10 @@ work/<categoria>/  indice, stato e sandbox per categoria (non versionata)
 
 ## Strumenti correlati e tecnologie
 
-- **[WikiVisage](https://wikivisage.toolforge.org/)** ([codice](https://github.com/DiFronzo/WikiVisage)): strumento su Toolforge, simile ma con scopo diverso e complementare. Parte da un elemento Wikidata e da una categoria, propone i volti di una persona con apprendimento attivo e conferma umana, e scrive su Commons le dichiarazioni «raffigura» (P180). Questo progetto invece gira in locale, usa foto di riferimento e non scrive nulla su Commons. WikiVisage è adatto a chi vuole arricchire i metadati di una persona che ha un elemento Wikidata; questo strumento a chi vuole ritrovare o monitorare le proprie foto.
-- **[InsightFace](https://github.com/deepinsight/insightface)**: rilevamento e riconoscimento dei volti (modello `buffalo_l`).
-- **[ONNX Runtime](https://onnxruntime.ai/)**: esecuzione dei modelli, con accelerazione GPU via CUDA.
-- **[OpenCV](https://opencv.org/)** (Open Source Computer Vision Library): decodifica e ridimensionamento delle immagini, riconoscimento facciale e tracciamento dei movimenti.
+- **[WikiVisage](https://wikivisage.toolforge.org/)** ([codice](https://github.com/DiFronzo/WikiVisage)): strumento su Toolforge, simile ma con scopo diverso e complementare. Parte da un elemento Wikidata e da una categoria, propone i volti di una persona con apprendimento attivo e conferma umana, e scrive su Commons le dichiarazioni «raffigura» (P180). WikiVisage è adatto a chi vuole arricchire i metadati di una persona che ha un elemento Wikidata. 
+- **[InsightFace](https://github.com/deepinsight/insightface)**: rilevamento e riconoscimento dei volti (modello `buffalo_l`). 
+- **[ONNX Runtime](https://onnxruntime.ai/)**: esecuzione dei modelli, con accelerazione GPU via CUDA. 
+- **[OpenCV](https://opencv.org/)** (Open Source Computer Vision Library): decodifica e ridimensionamento delle immagini e salvataggio dei ritagli dei volti di riferimento. 
 
 ## Licenza e crediti
 
