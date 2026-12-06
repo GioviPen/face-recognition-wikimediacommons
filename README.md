@@ -152,9 +152,30 @@ Ordine di grandezza: circa 2 secondi a file (circa 400 file in 12 minuti).
 
 ## Privacy e uso responsabile
 
-Lo script è pensato per ritrovare **le proprie foto**. Gli embedding facciali sono dati biometrici: usa come riferimento solo il tuo volto, o quello di persone che hanno dato il consenso. Non usarlo per identificare altre persone nelle foto. Gli embedding non vengono salvati su disco (solo le similarità per file); le foto di riferimento restano in `refs/` e i ritagli in `ref_check/`, entrambe escluse da Git. Rispetta le politiche di Wikimedia sull'uso delle API e sulla privacy dei soggetti ritratti.
+Lo script è pensato per ritrovare **le proprie foto**. Gli embedding facciali sono dati biometrici: usa come riferimento solo il tuo volto, o quello di persone che hanno dato il consenso, nel rispetto della privacy e delle linee guida in merito. Gli embedding non vengono salvati su disco (solo le similarità per file); le foto di riferimento restano in `refs/` e i ritagli in `ref_check/`, entrambe escluse da Git. Rispetta le politiche di Wikimedia sull'uso delle API e sulla privacy dei soggetti ritratti.
 
 Per ulteriori informazioni sulle limitazioni e sulle responsabilità relative all'utilizzo delle immagini di persone, consulta la pagina [Wikimedia Commons – Personality rights](https://commons.wikimedia.org/wiki/Commons:Personality_rights).
+
+## Controllo periodico delle proprie foto
+
+Oltre a ritrovare le proprie foto per categorizzarle, lo strumento si può usare al contrario: per sapere/monitorare **dove si compare**. È utile, per esempio, a chi non vuole essere associato per nome o per categoria alle foto, ma non ha problemi a comparire in quelle degli eventi: può tenere d'occhio le foto in cui appare e, se una non va bene, chiederne la rimozione con le procedure di Wikimedia Commons. Controllare e categorizzare sono due passaggi distinti. 
+
+### Come si fa
+
+1. Scegli categorie mirate, per esempio quelle degli eventi a cui hai partecipato. Non è pensato per scansionare tutta Commons. 
+2. Primo controllo: `python face.py "Nome categoria"`. 
+3. Controlli successivi: `python face.py "Nome categoria" --refresh`. Rifà l'indice e analizza solo i file aggiunti dopo l'ultima esecuzione. Se cambi i riferimenti serve `--restart`. 
+4. Puoi pianificare il comando con l'Utilità di pianificazione di Windows o con cron, usando il Python della venv. 
+5. Controlla i risultati a occhio: i falsi positivi sono possibili. La sandbox elenca sempre tutti i match, inclusi quelli già visti. Per vedere le miniature, puoi incollare il contenuto in una pagina di Commons usando solo l'anteprima, **senza salvare**: così non pubblichi nulla. 
+6. Se trovi una foto che non vuoi sia pubblica, lo strumento non può fare nulla in autonomia: consulta le pagine di policy di Wikimedia Commons sui diritti della personalità e sulle persone identificabili, contatta chi ha caricato il file, modifica il wikitesto o apri una richiesta di cancellazione. 
+
+### Cosa lo strumento non fa
+
+- **Non scrive nulla su Commons**: usa solo richieste di lettura (API e miniature), senza login né credenziali.
+- **Non identifica sconosciuti**: confronta i volti solo con le foto di riferimento fornite da chi lo usa. Non sa "chi è" una persona e non ha un database di volti.
+- **Non conserva i volti altrui**: i volti rilevati nelle foto sono analizzati in memoria e scartati. Su disco restano solo i titoli dei file e il valore di somiglianza per ciascuno, non gli embedding.
+- **Non pubblica risultati**: tutto resta sul computer di chi lo esegue, a meno che non decida di incollarlo in una pagina pubblica.
+- **Non può impedire un uso improprio**: chiunque potrebbe usare come riferimento la foto di un'altra persona. Per questo il README chiede di usarlo solo per sé o con consenso, e il codice è aperto e breve, così chiunque può verificare cosa fa.
 
 ## Struttura
 
@@ -165,6 +186,13 @@ refs/            foto di riferimento (non versionata)
 ref_check/       ritagli dei volti di riferimento (non versionata)
 work/<categoria>/ indice, stato e sandbox per categoria (non versionata)
 ```
+
+## Strumenti correlati e tecnologie
+
+- **[WikiVisage](https://wikivisage.toolforge.org/)** ([codice](https://github.com/DiFronzo/WikiVisage)): strumento su Toolforge, simile ma con scopo diverso e complementare. Parte da un elemento Wikidata e da una categoria, propone i volti di una persona con apprendimento attivo e conferma umana, e scrive su Commons le dichiarazioni «raffigura» (P180). Questo progetto invece gira in locale, usa foto di riferimento e non scrive nulla su Commons. WikiVisage è adatto a chi vuole arricchire i metadati di una persona che ha un elemento Wikidata; questo strumento a chi vuole ritrovare o monitorare le proprie foto.
+- **[InsightFace](https://github.com/deepinsight/insightface)**: rilevamento e riconoscimento dei volti (modello `buffalo_l`).
+- **[ONNX Runtime](https://onnxruntime.ai/)**: esecuzione dei modelli, con accelerazione GPU via CUDA.
+- **[OpenCV](https://opencv.org/)** (Open Source Computer Vision Library): decodifica e ridimensionamento delle immagini, riconoscimento facciale e tracciamento dei movimenti.
 
 ## Licenza e crediti
 
