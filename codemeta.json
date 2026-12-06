@@ -1,0 +1,42 @@
+{
+    "@context": "https://doi.org/10.5063/schema/codemeta-2.0",
+    "type": "SoftwareSourceCode",
+    "applicationCategory": "Face recognition for Wikimedia Commons categorisation",
+    "author": [
+        {
+            "type": "Person",
+            "familyName": "Pennisi",
+            "givenName": "Giovanni"
+        }
+    ],
+    "codeRepository": "https://github.com/GioviPen/face-recognition-wikimediacommons",
+    "dateCreated": "2026-11-29",
+    "datePublished": "2026-11-29",
+    "description": "Commons Face Finder is a command-line tool that finds, within a Wikimedia Commons category and its subcategories, the photos in which a given person appears, starting from one or more reference photos. It uses InsightFace (buffalo_l) via ONNX Runtime, with optional NVIDIA CUDA acceleration, and produces a wikitext gallery for bulk categorisation with Cat-a-lot.",
+    "keywords": [
+        "face recognition",
+        "Wikimedia Commons",
+        "InsightFace",
+        "ONNX Runtime",
+        "CUDA",
+        "Cat-a-lot",
+        "categorisation"
+    ],
+    "license": "https://spdx.org/licenses/GPL-3.0-or-later",
+    "name": "Commons Face Finder",
+    "programmingLanguage": "Python",
+    "runtimePlatform": "Python 3.10+",
+    "softwareRequirements": [
+        "insightface>=2.1",
+        "onnxruntime-gpu>=1.32",
+        "numpy",
+        "opencv-python",
+        "requests",
+        "tqdm",
+        "urllib3"
+    ],
+    "operatingSystem": ["Windows", "Linux", "macOS"],
+    "developmentStatus": "active",
+    "issueTracker": "https://github.com/GioviPen/face-recognition-wikimediacommons/issues",
+    "url": "https://github.com/GioviPen/face-recognition-wikimediacommons"
+}

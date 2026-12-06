@@ -180,14 +180,18 @@ Oltre a ritrovare le proprie foto per categorizzarle, lo strumento si può usare
 ## Struttura
 
 ```
-face.py            script principale
-check_env.py       verifica dell'ambiente (librerie, GPU, modello)
-requirements.txt   dipendenze
-LICENSE            GPL-3.0
-README.md
-refs/              foto di riferimento (non versionata)
-ref_check/         ritagli dei volti di riferimento (non versionata)
-work/<categoria>/  indice, stato e sandbox per categoria (non versionata)
+face-recognition-wikimediacommons/
+├── face.py              # Script principale: indicizzazione, download, riconoscimento, sandbox
+├── check_env.py         # Verifica dell'ambiente (librerie, GPU, modello, inferenza)
+├── requirements.txt     # Dipendenze Python
+├── LICENSE              # Testo della licenza GPL-3.0
+├── CITATION.cff         # Metadati di citazione (Citation File Format)
+├── codemeta.json        # Metadati del software (CodeMeta)
+├── CODE_OF_CONDUCT.md   # Codice di condotta
+├── README.md
+├── refs/                # Foto di riferimento (non versionata)
+├── ref_check/           # Ritagli dei volti di riferimento (non versionata)
+└── work/<categoria>/    # Indice, stato e sandbox per categoria (non versionata)
 ```
 
 ## Strumenti correlati e tecnologie
@@ -197,8 +201,45 @@ work/<categoria>/  indice, stato e sandbox per categoria (non versionata)
 - **[ONNX Runtime](https://onnxruntime.ai/)**: esecuzione dei modelli, con accelerazione GPU via CUDA. 
 - **[OpenCV](https://opencv.org/)** (Open Source Computer Vision Library): decodifica e ridimensionamento delle immagini e salvataggio dei ritagli dei volti di riferimento. 
 
+## Tecnologie e stato del progetto
+
+<p align="left">
+  <!-- Stato del progetto e licenza -->
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="Licenza GPL-3.0"></a>
+  <a href="https://www.python.org/dev/peps/pep-0008/"><img src="https://img.shields.io/badge/code%20style-pep8-orange.svg?style=flat-square" alt="Code Style: PEP8"></a>
+  <a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/GioviPen/face-recognition-wikimediacommons"><img src="https://archive.softwareheritage.org/badge/origin/https://github.com/GioviPen/face-recognition-wikimediacommons/" alt="SWH Origin"></a>
+</p>
+
+<p align="left">
+  <!-- Linguaggio e runtime -->
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776ab?logo=python&logoColor=white" alt="Python 3.10+"></a>
+  <a href="https://onnxruntime.ai/"><img src="https://img.shields.io/badge/ONNX_Runtime-GPU-005ced?logo=onnx&logoColor=white" alt="ONNX Runtime"></a>
+  <a href="https://developer.nvidia.com/cuda-toolkit"><img src="https://img.shields.io/badge/CUDA-accelerated-76b900?logo=nvidia&logoColor=white" alt="CUDA"></a>
+</p>
+
+<p align="left">
+  <!-- Visione artificiale -->
+  <a href="https://github.com/deepinsight/insightface"><img src="https://img.shields.io/badge/InsightFace-buffalo__l-5374ff" alt="InsightFace buffalo_l"></a>
+  <img src="https://img.shields.io/badge/Face_embeddings-512d-blueviolet" alt="Face embeddings (512d)">
+  <a href="https://opencv.org/"><img src="https://img.shields.io/badge/OpenCV-image_processing-5c3ee8?logo=opencv&logoColor=white" alt="OpenCV"></a>
+</p>
+
+<p align="left">
+  <!-- Wikimedia -->
+  <a href="https://commons.wikimedia.org/w/api.php"><img src="https://img.shields.io/badge/Wikimedia_Commons-API-3366cc?logo=wikimedia-commons&logoColor=white" alt="Wikimedia Commons API"></a>
+  <a href="https://commons.wikimedia.org/wiki/Help:Gadget-Cat-a-lot"><img src="https://img.shields.io/badge/Cat--a--lot-gadget-3366cc" alt="Cat-a-lot"></a>
+</p>
+
 ## Licenza e crediti
 
 Basato su uno script originale per macOS ricevuto da Ferdi2005, adattato a Windows/CUDA e riscritto (anche con l'aiuto di LLMs). 
 Questo progetto è distribuito con licenza GPL-3.0 (vedi `LICENSE`). 
 Il codice di InsightFace è sotto licenza MIT, ma i modelli pre-addestrati (compreso `buffalo_l`) sono distribuiti per uso di ricerca non commerciale: verifica le condizioni prima di usarli in altri contesti.
+
+## Citazione
+
+Se usi questo software in un lavoro di ricerca, puoi citarlo usando i metadati in [`CITATION.cff`](CITATION.cff) (GitHub mostra il pulsante "Cite this repository") e in [`codemeta.json`](codemeta.json).
+
+## Codice di condotta
+
+Lo sviluppo di questo software è coperto da un [codice di condotta](CODE_OF_CONDUCT.md).
