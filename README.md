@@ -206,7 +206,7 @@ face-recognition-wikimediacommons/
 │   └── test_faces.py    # Decodifica immagini, volti e riferimenti
 ├── .github/workflows/
 │   └── ci.yml           # GitHub Actions: lint e test su Ubuntu e Windows
-├── LICENSE              # Testo della licenza GPL-3.0
+├── LICENSE              # Testo della GNU GPL versione 3
 ├── CITATION.cff         # Metadati di citazione (Citation File Format)
 ├── codemeta.json        # Metadati del software (CodeMeta)
 ├── CODE_OF_CONDUCT.md   # Codice di condotta
@@ -228,7 +228,7 @@ face-recognition-wikimediacommons/
 <p align="left">
   <!-- Stato del progetto e licenza -->
   <a href="https://github.com/GioviPen/face-recognition-wikimediacommons/actions/workflows/ci.yml"><img src="https://github.com/GioviPen/face-recognition-wikimediacommons/actions/workflows/ci.yml/badge.svg?branch=main&style=flat-square" alt="CI Status"></a>
-  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square" alt="Licenza GPL-3.0"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square" alt="Licenza GPL-3.0-or-later"></a>
   <a href="https://www.python.org/dev/peps/pep-0008/"><img src="https://img.shields.io/badge/code%20style-pep8-orange.svg?style=flat-square" alt="Code Style: PEP8"></a>
   <a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/GioviPen/face-recognition-wikimediacommons"><img src="https://archive.softwareheritage.org/badge/origin/https://github.com/GioviPen/face-recognition-wikimediacommons/" alt="SWH Origin"></a>
 </p>
@@ -263,7 +263,7 @@ face-recognition-wikimediacommons/
 ## Licenza e crediti
 
 Basato su uno script originale per macOS ricevuto da Ferdi2005, adattato a Windows/CUDA e riscritto (anche con l'aiuto di LLMs). 
-Questo progetto è distribuito con licenza GPL-3.0 (vedi `LICENSE`). 
+Questo progetto è distribuito con licenza GNU GPL versione 3 o, a tua scelta, qualsiasi versione successiva (GPL-3.0-or-later; testo in `LICENSE`). 
 Il codice di InsightFace è sotto licenza MIT, ma i modelli pre-addestrati (compreso `buffalo_l`) sono distribuiti per uso di ricerca non commerciale: verifica le condizioni prima di usarli in altri contesti.
 
 ## Citazione
