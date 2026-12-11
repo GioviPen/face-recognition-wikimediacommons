@@ -177,17 +177,43 @@ Oltre a ritrovare le proprie foto per categorizzarle, lo strumento si può usare
 - **Non pubblica risultati**: tutto resta sul computer di chi lo esegue, a meno che non decida di incollarlo in una pagina pubblica.
 - **Non può impedire un uso improprio**: chiunque potrebbe usare come riferimento la foto di un'altra persona. Per questo il README chiede di usarlo solo per sé o con consenso, e il codice è aperto e breve, così chiunque può verificare cosa fa.
 
+## Test
+
+I test non richiedono GPU, connessione a Internet né il modello `buffalo_l`: le chiamate a Commons e InsightFace sono sostituite da oggetti finti. Coprono la normalizzazione dei nomi, l'indicizzazione delle categorie (paginazione, profondità, cache), i download paralleli, la decodifica delle immagini, la scelta del volto di riferimento e la sandbox in wikitesto.
+
+```powershell
+pip install -r requirements-dev.txt
+pytest
+ruff check .
+```
+
+Gli stessi controlli girano su GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) a ogni push e pull request, su Ubuntu e Windows con Python 3.10, 3.12 e 3.14.
+
 ## Struttura
 
 ```
-face.py            script principale
-check_env.py       verifica dell'ambiente (librerie, GPU, modello)
-requirements.txt   dipendenze
-LICENSE            GPL-3.0
-README.md
-refs/              foto di riferimento (non versionata)
-ref_check/         ritagli dei volti di riferimento (non versionata)
-work/<categoria>/  indice, stato e sandbox per categoria (non versionata)
+face-recognition-wikimediacommons/
+├── face.py              # Script principale: indicizzazione, download, riconoscimento, sandbox
+├── check_env.py         # Verifica dell'ambiente (librerie, GPU, modello, inferenza)
+├── requirements.txt     # Dipendenze Python
+├── requirements-dev.txt # Dipendenze per test e CI (senza GPU né InsightFace)
+├── pytest.ini           # Configurazione di pytest
+├── ruff.toml            # Regole di lint (ruff)
+├── tests/               # Test automatici (pytest), con Commons e InsightFace simulati
+│   ├── conftest.py      # Stub di InsightFace e oggetti finti condivisi
+│   ├── test_utils.py    # Nomi, file JSON, sandbox, sessione HTTP
+│   ├── test_commons.py  # API, indicizzazione delle categorie, download
+│   └── test_faces.py    # Decodifica immagini, volti e riferimenti
+├── .github/workflows/
+│   └── ci.yml           # GitHub Actions: lint e test su Ubuntu e Windows
+├── LICENSE              # Testo della GNU GPL versione 3
+├── CITATION.cff         # Metadati di citazione (Citation File Format)
+├── codemeta.json        # Metadati del software (CodeMeta)
+├── CODE_OF_CONDUCT.md   # Codice di condotta
+├── README.md
+├── refs/                # Foto di riferimento (non versionata)
+├── ref_check/           # Ritagli dei volti di riferimento (non versionata)
+└── work/<categoria>/    # Indice, stato e sandbox per categoria (non versionata)
 ```
 
 ## Strumenti correlati e tecnologie
@@ -197,8 +223,53 @@ work/<categoria>/  indice, stato e sandbox per categoria (non versionata)
 - **[ONNX Runtime](https://onnxruntime.ai/)**: esecuzione dei modelli, con accelerazione GPU via CUDA. 
 - **[OpenCV](https://opencv.org/)** (Open Source Computer Vision Library): decodifica e ridimensionamento delle immagini e salvataggio dei ritagli dei volti di riferimento. 
 
+## Tecnologie e stato del progetto
+
+<p align="left">
+  <!-- Stato del progetto e licenza -->
+  <a href="https://github.com/GioviPen/face-recognition-wikimediacommons/actions/workflows/ci.yml"><img src="https://github.com/GioviPen/face-recognition-wikimediacommons/actions/workflows/ci.yml/badge.svg?branch=main&style=flat-square" alt="CI Status"></a>
+  <a href="./LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-blue?style=flat-square" alt="Licenza GPL-3.0-or-later"></a>
+  <a href="https://www.python.org/dev/peps/pep-0008/"><img src="https://img.shields.io/badge/code%20style-pep8-orange.svg?style=flat-square" alt="Code Style: PEP8"></a>
+  <a href="https://archive.softwareheritage.org/browse/origin/?origin_url=https://github.com/GioviPen/face-recognition-wikimediacommons"><img src="https://archive.softwareheritage.org/badge/origin/https://github.com/GioviPen/face-recognition-wikimediacommons/" alt="SWH Origin"></a>
+</p>
+
+<p align="left">
+  <!-- Linguaggio e runtime -->
+  <a href="https://www.python.org/"><img src="https://img.shields.io/badge/Python-3.10+-3776ab?logo=python&logoColor=white" alt="Python 3.10+"></a>
+  <a href="https://onnxruntime.ai/"><img src="https://img.shields.io/badge/ONNX_Runtime-GPU-005ced?logo=onnx&logoColor=white" alt="ONNX Runtime"></a>
+  <a href="https://developer.nvidia.com/cuda-toolkit"><img src="https://img.shields.io/badge/CUDA-accelerated-76b900?logo=nvidia&logoColor=white" alt="CUDA"></a>
+</p>
+
+<p align="left">
+  <!-- Visione artificiale -->
+  <a href="https://github.com/deepinsight/insightface"><img src="https://img.shields.io/badge/InsightFace-buffalo__l-5374ff" alt="InsightFace buffalo_l"></a>
+  <img src="https://img.shields.io/badge/Face_embeddings-512d-blueviolet" alt="Face embeddings (512d)">
+  <a href="https://opencv.org/"><img src="https://img.shields.io/badge/OpenCV-image_processing-5c3ee8?logo=opencv&logoColor=white" alt="OpenCV"></a>
+</p>
+
+<p align="left">
+  <!-- Wikimedia -->
+  <a href="https://commons.wikimedia.org/w/api.php"><img src="https://img.shields.io/badge/Wikimedia_Commons-API-3366cc?logo=wikimedia-commons&logoColor=white" alt="Wikimedia Commons API"></a>
+  <a href="https://commons.wikimedia.org/wiki/Help:Gadget-Cat-a-lot"><img src="https://img.shields.io/badge/Cat--a--lot-gadget-3366cc" alt="Cat-a-lot"></a>
+</p>
+
+<p align="left">
+  <!-- CI e test -->
+  <a href="https://github.com/GioviPen/face-recognition-wikimediacommons/actions"><img src="https://img.shields.io/badge/GitHub_Actions-CI-2088FF?logo=githubactions&logoColor=white" alt="GitHub Actions"></a>
+  <a href="https://docs.pytest.org/"><img src="https://img.shields.io/badge/pytest-tests-0A9EDC?logo=pytest&logoColor=white" alt="pytest"></a>
+  <a href="https://docs.astral.sh/ruff/"><img src="https://img.shields.io/badge/ruff-lint-d7ff64?logo=ruff&logoColor=black" alt="Ruff"></a>
+</p>
+
 ## Licenza e crediti
 
 Basato su uno script originale per macOS ricevuto da Ferdi2005, adattato a Windows/CUDA e riscritto (anche con l'aiuto di LLMs). 
-Questo progetto è distribuito con licenza GPL-3.0 (vedi `LICENSE`). 
+Questo progetto è distribuito con licenza GNU GPL versione 3 o, a tua scelta, qualsiasi versione successiva (GPL-3.0-or-later; testo in `LICENSE`). 
 Il codice di InsightFace è sotto licenza MIT, ma i modelli pre-addestrati (compreso `buffalo_l`) sono distribuiti per uso di ricerca non commerciale: verifica le condizioni prima di usarli in altri contesti.
+
+## Citazione
+
+Se usi questo software in un lavoro di ricerca, puoi citarlo usando i metadati in [`CITATION.cff`](CITATION.cff) (GitHub mostra il pulsante "Cite this repository") e in [`codemeta.json`](codemeta.json).
+
+## Codice di condotta
+
+Lo sviluppo di questo software è coperto da un [codice di condotta](CODE_OF_CONDUCT.md).

@@ -1,0 +1,8 @@
+# Dipendenze per i test e la CI (niente GPU, niente InsightFace: viene sostituito da uno stub).
+numpy
+opencv-python-headless
+requests
+tqdm
+urllib3
+pytest
+ruff
